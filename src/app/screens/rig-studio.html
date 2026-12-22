@@ -1,0 +1,152 @@
+<header>
+  <h1>Rig studio</h1>
+  <label>Model
+    <select [disabled]="!!busy() || !online()" (change)="pick($any($event.target).value)">
+      @for (m of models(); track m.id) {
+        <option [value]="m.id" [selected]="m.id === model()">{{ m.id }}{{ m.rigged ? ' (has a skeleton)' : '' }}</option>
+      }
+    </select>
+  </label>
+  <div class="seg" role="group" aria-label="Camera view">
+    @for (v of views; track v[0]) {
+      <button type="button" [attr.aria-pressed]="view() === v[0]" (click)="look(v[0])">{{ v[1] }}</button>
+    }
+  </div>
+  @if (rigged()) {
+    <div class="seg" role="group" aria-label="What to show">
+      <button type="button" [disabled]="!!busy()" [attr.aria-pressed]="mode() === 'place'" (click)="showPlain()">Points</button>
+      <button type="button" [disabled]="!!busy()" [attr.aria-pressed]="mode() === 'result'" (click)="showResult()">Result</button>
+    </div>
+  }
+  <a href="/">Back to the game</a>
+</header>
+
+<div class="stage">
+  <canvas #stage aria-label="Model. Click to place the highlighted point." (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up()" (pointercancel)="up()" (contextmenu)="$event.preventDefault()"></canvas>
+  @if (online() === false) {
+    <div class="notice" role="alert">
+      <h2>Start the helper</h2>
+      <p>The skeleton is built by Blender on this computer. Open a terminal in the project folder, run this, then try again:</p>
+      <code>npm run studio</code>
+      <button type="button" class="main" (click)="connect()">Try again</button>
+    </div>
+  } @else if (busy()) {
+    <p class="ask" role="status">{{ busy() }}</p>
+  } @else if (mode() === 'place') {
+    <p class="ask" role="status">
+      @if (missing().length) { Click <strong>{{ current().name.toLowerCase() }}</strong>: {{ current().hint }}.@if (missed()) { <strong> That click missed the model, try again.</strong> } }
+      @else { All points are placed. Drag any that look off, then build the skeleton. }
+    </p>
+  }
+  @if (exampleShown()) {
+    <p class="example"><span>{{ current().name }} on Tarn</span></p>
+  }
+</div>
+
+<aside>
+  @if (mode() === 'place') {
+    <section>
+      <h2>1. Place the points</h2>
+      @if (!isTarn()) { <label><input type="checkbox" [checked]="example()" (change)="example.set(!example())" /> Show each point on Tarn</label> }
+        @if (donors().length) {
+          <div class="row">
+            <label>Copy from
+              <select (change)="copyFrom.set($any($event.target).value)">
+                @for (d of donors(); track d) { <option [value]="d" [selected]="d === donor()">{{ d }}</option> }
+              </select>
+            </label>
+            <button type="button" [disabled]="!!busy() || !online()" (click)="copyPoints()">Copy points</button>
+          </div>
+          <p class="tip">Fills in the points you have not placed yet, fitted to this body. It works best after you place the chin, shoulders and groin yourself.</p>
+        }
+      <label><input type="checkbox" [checked]="mirror()" (change)="toggleMirror()" /> Copy each point to the other side</label>
+      <label><input type="checkbox" [checked]="groups().hands" (change)="toggleGroup('hands')" /> Hands can make fists</label>
+      <label><input type="checkbox" [checked]="groups().wings" (change)="toggleGroup('wings')" /> Has wings</label>
+      <label><input type="checkbox" [checked]="groups().tail" (change)="toggleGroup('tail')" /> Has a tail</label>
+      <ol>
+        @for (s of slots(); track s.key) {
+          <li>
+            <button type="button" [class]="s.group" [attr.aria-current]="s.key === current().key ? 'step' : null" (click)="select(s.key)">
+              <span class="dot" [class.on]="isPlaced(s.key)"></span>{{ s.name }}<span class="state">{{ isPlaced(s.key) ? 'placed' : 'to do' }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+      <p class="tip">Scroll to zoom, right-drag to move the view, drag a dot to correct it. Check the depth in the side view.</p>
+      <div class="row">
+        <button type="button" class="main" [disabled]="missing().length > 0 || !!busy() || !online()" (click)="build()">Build skeleton</button>
+        <button type="button" [disabled]="!!busy()" (click)="clear()">Start over</button>
+        @if (undo()) { <button type="button" [disabled]="!!busy()" (click)="undoCopy()">Undo</button> }
+      </div>
+      @if (rigged()) { <p class="tip">This model already has a skeleton. Building a new one replaces it, including any moves made for it. One earlier version is kept.</p> }
+    </section>
+    <section>
+      <h2>Versions of these points</h2>
+      <p class="tip">Save where the dots are now, then keep improving. Every build is saved here by itself too.</p>
+      <form class="row" (submit)="saveVersion($event)">
+        <label>Name <input type="text" maxlength="60" placeholder="shoulders lower" [value]="versionName()" (input)="versionName.set($any($event.target).value)" /></label>
+        <button type="submit" [disabled]="!!busy() || !online()">Save version</button>
+      </form>
+      <ul class="versions">
+        @for (v of versions(); track v.key) {
+          <li>
+            <span><strong>{{ v.name }}</strong><small>{{ when(v) }}{{ isCurrent(v) ? ' · on screen now' : '' }}</small></span>
+            <button type="button" [disabled]="!!busy() || isCurrent(v)" [attr.aria-label]="'Load ' + v.name + ', ' + when(v)" (click)="loadVersion(v)">Load</button>
+            @if (v.key !== 'original') { <button type="button" [disabled]="!!busy()" [attr.aria-label]="'Delete ' + v.name + ', ' + when(v)" (click)="deleteVersion(v)">Delete</button> }
+          </li>
+        } @empty { <li>Nothing saved yet.</li> }
+      </ul>
+    </section>
+  } @else {
+    <section>
+      <h2>2. Check the bends</h2>
+      <p class="tip">"check" bends every joint. If the shoulders or hips look wrong, go back to Points and move those dots. "stock" is the relaxed pose the older models were made in: drag to turn them and look at the body from every side.</p>
+      <label><input type="checkbox" [checked]="bones()" (change)="toggleBones()" /> Show the bones</label>
+      <div class="chips">
+        @for (c of clips(); track c) { <button type="button" [attr.aria-pressed]="c === clip()" (click)="play(c)">{{ c }}</button> }
+      </div>
+    </section>
+    <section>
+      <h2>3. Give them moves</h2>
+      @if (isTarn()) {
+        <p class="tip">Tarn keeps his own Muay Thai moves. Building his skeleton puts them on again.</p>
+      } @else {
+      <label>Fighting style
+        <select [disabled]="!!busy()" aria-describedby="style-info" (change)="wanted.set($any($event.target).value)">
+          @for (s of styles(); track s) { <option [value]="s" [selected]="s === wanted()">{{ styleName(s) }}{{ s === style() ? ' (on now)' : '' }}</option> }
+        </select>
+      </label>
+      <p class="tip" id="style-info">{{ styleInfo() }}. Every style also has a stance, walking, blocking, getting hit, a knockdown, victory and the clips for shooting.</p>
+      <div class="row">
+        <button type="button" class="main" [disabled]="!!busy() || !wanted()" (click)="useStyle(wanted())">{{ wanted() === style() ? 'Fit it again' : 'Use this style' }}</button>
+        @if (style()) { <button type="button" [disabled]="!!busy()" (click)="useStyle('')">Take it off</button> }
+      </div>
+      }
+      <h3>Moves of their own (optional)</h3>
+      <p class="tip">This is where a character gets a unique special, taunt or victory. On Mixamo pick any stock character, then download moves as FBX, 60 frames per second. Choose "With Skin" for one of them and "Without Skin" for the rest. Save them in <code>project/assets/mixamo/clips</code>.</p>
+      <button type="button" [disabled]="!!busy()" (click)="refreshFiles()">Refresh the list ({{ files().length }} found)</button>
+      @if (files().length) {
+        @for (m of moves; track m[0]) {
+          <label class="move">{{ m[1] }}
+            <select (change)="chooseFile(m[0], $any($event.target).value)">
+              <option value="">{{ isTarn() ? 'His own' : style() ? 'From the style' : 'None' }}</option>
+              @for (f of files(); track f) { <option [value]="f" [selected]="fileFor(m[0]) === f">{{ f }}</option> }
+            </select>
+          </label>
+        }
+        <button type="button" class="main" [disabled]="!!busy()" (click)="fit()">Fit these moves</button>
+      }
+    </section>
+    <section>
+      <h2>4. Use it</h2>
+      <p class="tip">Fighters need a fighting stance to be animated in a match. The version this replaces is kept.</p>
+      <button type="button" class="main" [disabled]="!!busy()" (click)="install()">Put in the game</button>
+    </section>
+  }
+  @if (log().length) {
+    <section [class.bad]="failed()" role="status">
+      <h2>{{ failed() ? 'That did not work' : 'Report' }}</h2>
+      <ul>@for (l of log(); track $index) { <li>{{ l }}</li> }</ul>
+    </section>
+  }
+</aside>

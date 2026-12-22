@@ -1,0 +1,129 @@
+<div class="fight">
+  <canvas #canvas aria-label="Fight arena"></canvas>
+
+  @if (hud(); as h) {
+    <div class="hud">
+      @for (i of [0, 1]; track i) {
+        <div class="side" [class.right]="i === 1">
+          <div class="nameplate">
+            <span class="tag">{{ labels()[i] }}</span>
+            <span class="name">{{ fighters()[i].name }}</span>
+          </div>
+          <div
+            class="hp"
+            role="meter"
+            [attr.aria-label]="fighters()[i].name + ' health'"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="(h.hp[i] * 100).toFixed(0)"
+          >
+            <div class="fill" [class.low]="h.hp[i] < 0.3" [style.width.%]="h.hp[i] * 100"></div>
+          </div>
+          <div class="energy-row">
+            <div
+              class="energy"
+              role="meter"
+              [attr.aria-label]="fighters()[i].name + ' special energy'"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="h.energy[i]"
+            >
+              <div class="fill" [class.ready]="h.energy[i] >= costs()[i]" [style.width.%]="h.energy[i]"></div>
+            </div>
+            <span class="special" [class.ready]="h.energy[i] >= costs()[i]">{{ fighters()[i].special.name }}</span>
+          </div>
+          @if (h.combo[i] > 1) {
+            <div class="combo">{{ h.combo[i] }} HITS!</div>
+          }
+        </div>
+      }
+      <div class="timer" aria-label="Time left">{{ h.timer }}</div>
+    </div>
+
+    @if (h.banner) {
+      <div class="banner" [class.ko]="h.phase === 'ko'">{{ h.banner }}</div>
+    }
+
+    @if (h.waiting && h.phase !== 'over') { <p class="wait" role="status">Waiting for the other player…</p> }
+    @if (leaving()) {
+      <div class="panel" role="dialog" aria-label="Leave the match?">
+        <h2>Leave the match?</h2>
+        <div class="row">
+          <button type="button" class="btn go" (click)="leaving.set(false)">Keep fighting</button>
+          <button type="button" class="btn ghost" (click)="quit()">Leave</button>
+        </div>
+      </div>
+    }
+
+    @if (h.paused) {
+      <div class="panel" role="dialog" aria-label="Paused">
+        <h2>Paused</h2>
+        <div class="row">
+          <button type="button" class="btn go" (click)="togglePause()">Resume</button>
+          <button type="button" class="btn ghost" (click)="quit()">Character select</button>
+        </div>
+      </div>
+    }
+
+    @if (result(); as r) {
+      <div class="panel result" role="dialog" aria-label="Match result">
+        <h2>{{ r }}</h2>
+        @if (setup().net) { <p role="status">{{ online.over() ? online.message() : online.mine() ? 'Waiting for their answer…' : online.theirs() ? 'They want a rematch.' : '' }}</p> }
+        <div class="row">
+          <button type="button" class="btn go" [disabled]="!!setup().net && (online.mine() || online.over())" (click)="rematch()">Rematch</button>
+          <button type="button" class="btn ghost" (click)="quit()">Character select</button>
+        </div>
+      </div>
+    }
+  }
+
+  <dl class="controls" aria-label="Controls">
+    @for (i of padders(); track i) {
+      <div>
+        <dt>{{ padders().length > 1 ? labels()[i] : 'PS5' }}</dt>
+        <dd class="pad">@for (m of padMoves()[i]; track m[0]) { <span><kbd>{{ m[0] }}</kbd> {{ m[1] }}</span> }</dd>
+      </div>
+    }
+    @if (setup().mode !== 'demo' && !padders().includes(me())) {
+      <div>
+        <dt>{{ setup().net ? 'Keys' : 'P1' }}</dt>
+        <dd>
+          A/D move · W/S sidestep · Space jump · F light · G heavy · H block · L-Shift dash (hold to run) · T special
+          · V taunt
+          @if (extras()[me()].ranged) { · R {{ extras()[me()].ranged }} }
+          @if (extras()[me()].wild) { · C all fours · E (hold) climb a tower }
+          @if (extras()[me()].jets) { · E jets: take off or land }
+          @if (extras()[me()].falcon) { · E send the falcon }
+          @for (g of extras()[me()].gadgets; track g.key) { · H + {{ gadgetKeys[0][g.key] }} {{ g.name }} }
+        </dd>
+      </div>
+    }
+    @if (setup().mode === 'versus' && padders().length < 2) {
+      <div>
+        <dt>P2</dt>
+        <dd>
+          ←/→ move · ↑/↓ sidestep · R-Shift jump · J light · K heavy · L block · U dash (hold to run) · I special (or numpad 0–5)
+          · M taunt
+          @if (extras()[1].ranged) { · Y {{ extras()[1].ranged }} }
+          @if (extras()[1].wild) { · O all fours · P (hold) climb a tower }
+          @if (extras()[1].jets) { · P jets: take off or land }
+          @if (extras()[1].falcon) { · P send the falcon }
+          @for (g of extras()[1].gadgets; track g.key) { · L + {{ gadgetKeys[1][g.key] }} {{ g.name }} }
+        </dd>
+      </div>
+    }
+    @if (setup().mode !== 'demo' && !padders().length && (extras()[0].wild || (setup().mode === 'versus' && extras()[1].wild))) {
+      <div>
+        <dt>Gliding</dt>
+        <dd>jump leaps off · up/down climb or dive · light claws · heavy talons · up + heavy flip kick · dash spin · block dive bomb</dd>
+      </div>
+    }
+    @if (setup().mode !== 'demo' && !padders().length && (extras()[0].jets || (setup().mode === 'versus' && extras()[1].jets))) {
+      <div>
+        <dt>Jets</dt>
+        <dd>left/right fly · jump or up climb · down sink · hold dash full speed · light and heavy dive in · ranged key fires from the air</dd>
+      </div>
+    }
+    <div><dt>Esc</dt><dd>{{ setup().net ? 'leave' : 'pause' }}</dd></div>
+  </dl>
+</div>

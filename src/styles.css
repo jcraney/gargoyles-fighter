@@ -1,0 +1,60 @@
+/* Design tokens: every screen consumes these; do not hard-code colours or sizes in components. */
+:root {
+  --ink: #07070c;
+  --night-900: #0b0d1c;
+  --night-800: #141833;
+  --night-700: #1f2550;
+  --paper: #f4ecd8;
+  --paper-dim: #c9c2b4;
+  --clan: #a99cff;
+  --rogue: #ff6b81;
+  --pack: #ffc23f;
+  --hp: #ffd23f;
+  --hp-low: #ff4b3e;
+  --energy: #4fd1ff;
+  --energy-ready: #7dffb0;
+  --accent: #ffd23f;
+  --danger: #e5262b;
+
+  --font-display: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --radius: 4px;
+  --line: 3px solid var(--ink);
+  --pop: 4px 4px 0 var(--ink);
+  --skew: -10deg;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--night-900);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 15px;
+  overflow: hidden;
+}
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+
+.btn {
+  font: 400 1.25rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: var(--space-3) var(--space-5);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--pop);
+  cursor: pointer;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.btn.go { background: var(--accent); color: var(--ink); }
+.btn.ghost { background: var(--night-700); color: var(--paper); }
+.btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--energy); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

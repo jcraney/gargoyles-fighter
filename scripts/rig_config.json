@@ -1,0 +1,66 @@
+{
+  "_default": {},
+  "goliath": {
+    "archetype": "gargoyle"
+  },
+  "thailog": {
+    "archetype": "gargoyle"
+  },
+  "hudson": {
+    "archetype": "gargoyle"
+  },
+  "demona": {
+    "archetype": "gargoyle"
+  },
+  "angela": {
+    "archetype": "gargoyle"
+  },
+  "brooklyn": {
+    "archetype": "gargoyle"
+  },
+  "broadway": {
+    "archetype": "gargoyle"
+  },
+  "lexington": {
+    "archetype": "lexington"
+  },
+  "xanatos": {
+    "archetype": "exo"
+  },
+  "xanatos_helmet_off": {
+    "archetype": "exo"
+  },
+  "elisa": {
+    "archetype": "humanoid"
+  },
+  "hunter": {
+    "archetype": "humanoid"
+  },
+  "oberon": {
+    "archetype": "humanoid"
+  },
+  "puck": {
+    "archetype": "humanoid"
+  },
+  "dingo": {
+    "archetype": "humanoid"
+  },
+  "jackal": {
+    "archetype": "humanoid"
+  },
+  "hyena": {
+    "archetype": "humanoid"
+  },
+  "fox": {
+    "archetype": "armored"
+  },
+  "wolf": {
+    "archetype": "armored"
+  },
+  "coyote": {
+    "archetype": "armored"
+  },
+  "dummy": {
+    "archetype": "humanoid"
+  }
+}

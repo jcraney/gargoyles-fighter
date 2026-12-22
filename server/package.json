@@ -1,0 +1,7 @@
+{
+  "name": "gargoyles-online",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "dev": "wrangler dev --port 8799", "deploy": "wrangler deploy", "check": "tsc --noEmit" },
+  "devDependencies": { "@cloudflare/workers-types": "latest", "typescript": "^5.9.0", "wrangler": "4.175.0" }
+}

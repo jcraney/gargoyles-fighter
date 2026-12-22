@@ -1,0 +1,90 @@
+<main class="select">
+  <header class="masthead">
+    <h1>Rooftop Clash</h1>
+    <p>Manhattan Clan vs. The Pack</p>
+    <a href="about.html">About this game</a>
+  </header>
+
+  <section class="stage" aria-label="Fighter preview at true relative scale">
+    <canvas #canvas aria-hidden="true"></canvas>
+    @for (slot of [0, 1]; track slot) {
+      <div class="slot" [class.right]="slot === 1" [class.choosing]="active() === slot">
+        <span class="who">{{ slotLabels()[slot] }}</span>
+        @if (shown()[slot]; as c) {
+          <strong class="name">{{ c.name }}</strong>
+          <span class="meta">{{ c.faction }} · {{ c.title }}</span>
+          <span class="scale">Height {{ c.scale.toFixed(2) }} × Goliath</span>
+          <span class="meta">Special: {{ c.special.name }}</span>
+          @if (picks()[slot]) {
+            <button type="button" class="link" (click)="clear(slot === 0 ? 0 : 1)">Change</button>
+          }
+        } @else {
+          <strong class="name empty">???</strong>
+        }
+      </div>
+    }
+    <p class="benchmark">Yellow line = Goliath, 1.00</p>
+  </section>
+
+  <p class="prompt" aria-live="polite">{{ prompt() }}</p>
+
+  <section class="roster" aria-label="Roster">
+    @for (f of factions; track f) {
+      <div class="faction" [class.pack]="f === 'The Pack'" [class.rogue]="f === 'Rogues'" [class.avalon]="f === 'Avalon'">
+        <h2>{{ f }}</h2>
+        <div class="cards">
+          @for (c of byFaction(f); track c.id) {
+            <button
+              type="button"
+              class="card"
+              [class.taken]="pickedBy(c.id)"
+              [disabled]="active() === null"
+              (mouseenter)="hover.set(c.id)"
+              (focus)="hover.set(c.id)"
+              (click)="pick(c.id)"
+            >
+              <img [ngSrc]="'assets/portraits/' + c.id + '.jpg'" width="192" height="192" alt="" priority />
+              <span class="card-name">{{ c.name }}</span>
+              <span class="card-scale">{{ c.scale.toFixed(2) }}</span>
+              @if (pickedBy(c.id); as who) {
+                <span class="badge">{{ who }}</span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+
+  <footer class="actions">
+    <fieldset class="modes">
+      <legend>Mode</legend>
+      @for (m of modes; track m.id) {
+        <label [class.on]="mode() === m.id">
+          <input type="radio" name="mode" [value]="m.id" [checked]="mode() === m.id" (change)="setMode(m.id)" />
+          {{ m.label }}
+        </label>
+      }
+    </fieldset>
+    <button type="button" class="btn ghost" [disabled]="active() === null" (click)="random()">Random</button>
+    @if (mode() !== 'online') {
+      <button type="button" class="btn go" [disabled]="active() !== null" (click)="start()">Fight!</button>
+    } @else if (online.state(); as s) {
+      <div class="online" role="status">
+        <p>
+          {{ online.message() }}
+          @if (online.code() && s === 'waiting') { <strong class="code">{{ online.code() }}</strong> }
+        </p>
+        @if (s === 'waiting') { <button type="button" class="btn ghost" (click)="copy()">{{ copied() ? 'Copied' : 'Copy link' }}</button> }
+        <button type="button" class="btn ghost" (click)="online.leave()">{{ online.over() ? 'OK' : 'Cancel' }}</button>
+      </div>
+    } @else {
+      <div class="online">
+        <button type="button" class="btn go" [disabled]="active() !== null" (click)="seek('quick')">Quick match</button>
+        <button type="button" class="btn ghost" [disabled]="active() !== null" (click)="seek('new')">Fight a friend</button>
+        <label>Room code <input type="text" [value]="room()" (input)="typed($event)" maxlength="5" autocomplete="off" spellcheck="false" /></label>
+        <button type="button" class="btn ghost" [disabled]="active() !== null || !roomOk()" (click)="seek('join')">Join</button>
+      </div>
+    }
+  </footer>
+</main>

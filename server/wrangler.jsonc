@@ -1,0 +1,10 @@
+{
+  // Online fights: pairs two players and passes their button presses to each other.
+  "name": "gargoyles-online",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "QUEUE", "class_name": "Queue" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Queue"] }],
+  // Pages that may connect, separated by spaces. Pages on this computer are always allowed.
+  "vars": { "ALLOWED_ORIGINS": "https://jcraney.github.io https://jcraney.com" }
+}

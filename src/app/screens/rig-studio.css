@@ -1,0 +1,44 @@
+:host { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 340px; height: 100dvh; background: var(--night-900); }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); background: var(--night-800); }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+a { color: var(--accent); margin-left: auto; }
+.stage { position: relative; min-height: 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.ask { position: absolute; left: 50%; top: var(--space-3); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2 * var(--space-4)); margin: 0; padding: var(--space-2) var(--space-4); background: var(--paper); color: var(--ink); pointer-events: none; }
+/* sits over the picture drawn into the canvas: INSET in rig-studio.ts */
+.example { position: absolute; left: 12px; bottom: 12px; width: 220px; height: 250px; margin: 0; border: 2px solid var(--accent); display: grid; align-items: end; }
+.example span { padding: var(--space-1) var(--space-2); background: var(--paper); color: var(--ink); font-size: 0.85rem; }
+.notice { position: absolute; inset: 0; margin: auto; width: min(420px, 90%); height: max-content; display: grid; gap: var(--space-3); padding: var(--space-5); background: var(--paper); color: var(--ink); }
+.notice p { margin: 0; }
+.notice code { padding: var(--space-2) var(--space-3); background: var(--ink); color: var(--paper); user-select: all; }
+aside { overflow-y: auto; padding: var(--space-4); display: grid; align-content: start; gap: var(--space-5); background: var(--night-800); }
+section { display: grid; gap: var(--space-2); }
+section.bad { color: var(--rogue); }
+ol, ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+ul { font-size: 0.82rem; gap: var(--space-1); overflow-wrap: anywhere; }
+.tip { margin: 0; font-size: 0.85rem; color: var(--paper-dim); }
+label { display: flex; align-items: center; gap: var(--space-2); }
+.move { justify-content: space-between; font-size: 0.85rem; }
+.move select { width: 165px; }
+button, select { font: inherit; color: var(--paper); background: var(--night-700); border: 1px solid var(--paper-dim); border-radius: var(--radius); padding: var(--space-1) var(--space-3); cursor: pointer; }
+button:disabled, select:disabled { opacity: 0.5; cursor: default; }
+button[aria-pressed='true'] { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+button.main { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 700; padding: var(--space-2) var(--space-4); }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--energy); outline-offset: 2px; }
+ol button { width: 100%; display: flex; align-items: center; gap: var(--space-2); background: none; border-color: transparent; text-align: left; }
+ol button[aria-current] { background: var(--night-700); border-color: var(--accent); }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--pack); }
+.dot.on { background: var(--pack); }
+.hands .dot { border-color: var(--energy); } .hands .dot.on { background: var(--energy); }
+.wings .dot { border-color: var(--clan); } .wings .dot.on { background: var(--clan); }
+.tail .dot { border-color: var(--energy-ready); } .tail .dot.on { background: var(--energy-ready); }
+.state { margin-left: auto; font-size: 0.78rem; color: var(--paper-dim); }
+.seg, .chips, .row { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.row { gap: var(--space-2); }
+@media (max-width: 760px) { :host { grid-template: auto minmax(0, 1fr) minmax(0, 45%) / minmax(0, 1fr); } }
+h3 { margin-top: var(--space-2); font-size: 1rem; }
+input[type='text'] { font: inherit; width: 150px; color: var(--paper); background: var(--night-900); border: 1px solid var(--paper-dim); border-radius: var(--radius); padding: var(--space-1) var(--space-2); }
+.versions li { display: flex; align-items: center; gap: var(--space-2); }
+.versions span { flex: 1; min-width: 0; display: grid; }
+.versions small { color: var(--paper-dim); }
