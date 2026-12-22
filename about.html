@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Rooftop Clash, a free Gargoyles fan game</title>
+  <meta name="description" content="A free 3D fighting game made by a fan, for fans. Plays in the browser, on a keyboard or a controller, alone or against a friend online.">
+  <meta property="og:title" content="Rooftop Clash: a free Gargoyles fan fighting game">
+  <meta property="og:description" content="Free to play in your browser. Bring a friend.">
+  <meta property="og:image" content="https://jcraney.github.io/gargoyles-fighter/cover.jpg">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root { --ink: #07070c; --night-900: #0b0d1c; --night-800: #141833; --night-700: #1f2550; --paper: #f4ecd8; --paper-dim: #c9c2b4; --accent: #ffd23f; --display: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--night-900); color: var(--paper); font: 1.0625rem/1.6 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; }
+    .hero { position: relative; min-height: min(78vh, 720px); display: grid; align-items: end; background: url(cover.jpg) 60% 40% / cover; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, var(--night-900)); }
+    .hero div { position: relative; z-index: 1; width: min(68rem, 100% - 2.5rem); margin-inline: auto; padding-bottom: 2rem; }
+    h1, h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; line-height: 1; text-wrap: balance; }
+    h1 { font-size: clamp(3rem, 9vw, 6rem); margin: 0 0 1rem; text-shadow: 4px 4px 0 var(--ink); }
+    h2 { font-size: 1.9rem; margin: 3.5rem 0 .75rem; }
+    main { width: min(68rem, 100% - 2.5rem); margin-inline: auto; padding-bottom: 5rem; }
+    p, li { max-width: 66ch; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .btn { display: inline-block; font: 400 1.35rem/1 var(--display); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; padding: .9rem 1.5rem; background: var(--accent); color: var(--ink); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); }
+    table { border-collapse: collapse; width: 100%; max-width: 46rem; }
+    th, td { text-align: left; padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--night-700); vertical-align: top; }
+    .scroll { overflow-x: auto; }
+    small { color: var(--paper-dim); font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <header class="hero"><div>
+    <h1>Rooftop Clash</h1>
+    <a class="btn" href="./">Play free</a>
+  </div></header>
+  <main>
+    <h2>Why this exists</h2>
+    <p>Gargoyles deserved a great fighting game, and we never got one. So I started building it.</p>
+    <p>This is a passion project. It is free, there is nothing to buy, no ads and no account. Open the page and fight.</p>
+
+    <h2>Play</h2>
+    <p>20 fighters on a castle rooftop in the style of the Budokai games: strings, launchers, chases, parries, glides, jets and specials. Fight the computer, a friend on the same couch, or somebody online.</p>
+    <p><strong>Online:</strong> choose Online under Mode, pick a fighter, then press Quick match, or Fight a friend and send them the link.</p>
+    <p><strong>PS5 controller:</strong> hold Create and the PS button until the light flashes, pair it in your computer's Bluetooth settings, open the game in Chrome or Edge and press any button. A second controller is player 2.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Move</th><th>PS5</th><th>Keyboard</th></tr></thead>
+      <tbody>
+        <tr><td>Punch, kick</td><td>□, △</td><td>F, G</td></tr>
+        <tr><td>Guard (just in time: parry)</td><td>✕</td><td>H</td></tr>
+        <tr><td>Energy or weapon</td><td>○</td><td>R</td></tr>
+        <tr><td>Special</td><td>R2</td><td>T</td></tr>
+        <tr><td>Jump, then glide</td><td>L1</td><td>Space</td></tr>
+        <tr><td>Dash, hold to run</td><td>R1 or stick twice</td><td>Left Shift</td></tr>
+        <tr><td>Climb, jets or falcon</td><td>L2</td><td>E</td></tr>
+        <tr><td>All fours</td><td>L3</td><td>C</td></tr>
+        <tr><td>Taunt</td><td>Touchpad</td><td>V</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Help make it better</h2>
+    <p>One person started this, and it can grow. If you animate, model, code, make sound or just know the show by heart, come help.</p>
+    <p>Message me first, on X at <a href="https://x.com/thedopedev">@thedopedev</a> or on Instagram at <a href="https://www.instagram.com/jeremy.craney">@jeremy.craney</a>. Tell me what you want to work on, then open a pull request on <a href="https://github.com/jcraney/gargoyles-fighter">GitHub</a> and I'll review it.</p>
+
+    <h2>The fine print</h2>
+    <p><small>Unofficial, non-commercial fan project. Not made, endorsed or sponsored by Disney. Gargoyles and its characters belong to their owners. Tarn is an original character. No accounts, cookies or tracking: an online match only passes button presses between the two players.</small></p>
+  </main>
+</body>
+</html>
