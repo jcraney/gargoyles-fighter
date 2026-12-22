@@ -117,3 +117,7 @@ The remaining keys are listed on the fight screen.
 - `jets.ts` and `jets` in `roster.ts`: Xanatos' suit. E runs the engines up while the wings lock out (state `spool`), then he hovers (`jet`); holding dash is powered flight. The tank lasts 11 seconds and fills up again on the ground. The nozzles are found on the back of the model, so a new model needs `jets` checked. Sound: `Sound.jets`.
 - `prop.ts`: loads `assets/props/falcon.glb` and `airship.glb`, or shows a stand-in. Prompts: `docs/hunter-falcon-and-airship.md`. `rifle.glb`, `pistol.glb`, `arrow.glb` and `launcher.glb` work the same way and point along +X or +Z (`back` in `HELD` turns one around). Prompts: `docs/weapons.md`. The art the models were made from is in `assets/prop-art`.
 - `window.rooftopClash` (`snapshot`, `key`, `pause`, `advance`) lets an agent or a test play without a keyboard.
+
+## Put it live
+
+`bash scripts/publish.sh` builds the game and pushes it to GitHub Pages. The match server is deployed separately, see above.

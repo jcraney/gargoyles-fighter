@@ -51,6 +51,7 @@
               {
                 "glob": "**/*.glb",
                 "input": "assets/models",
+                "ignore": ["rigged/**"],
                 "output": "assets/models"
               },
               { "glob": "**/*.glb", "input": "assets/stage", "output": "assets/stage" },

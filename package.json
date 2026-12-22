@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:live": "ng build --base-href ./ --output-path dist/live",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "studio": "node scripts/rig_server.mjs",
